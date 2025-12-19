@@ -1,0 +1,44 @@
+# Dependencies
+node_modules
+*/node_modules
+
+# Build outputs
+frontend/dist
+backend/dist
+
+# Development files
+.git
+.gitignore
+.vscode
+.kiro
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+**/vitest.config.ts
+
+# Documentation
+*.md
+!README.md
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database files (will be mounted as volume)
+backend/data/*.db
+backend/data/*.db-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+*.swp
+*.swo

@@ -1,0 +1,27 @@
+{
+  "name": "ai-prd-writer",
+  "version": "1.0.0",
+  "description": "AI-driven PRD writing web application",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "test:frontend": "npm run test --workspace=frontend",
+    "test:backend": "npm run test --workspace=backend",
+    "test": "npm run test:backend && npm run test:frontend"
+  },
+  "keywords": [
+    "prd",
+    "ai",
+    "documentation",
+    "openai",
+    "gemini"
+  ],
+  "license": "MIT"
+}

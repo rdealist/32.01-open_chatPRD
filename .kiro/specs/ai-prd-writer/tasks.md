@@ -1,0 +1,207 @@
+# Implementation Plan
+
+- [x] 1. 项目初始化和基础架构
+  - [x] 1.1 创建monorepo项目结构
+    - 创建frontend和backend目录
+    - 初始化package.json
+    - 配置TypeScript
+    - _Requirements: 全局_
+  - [x] 1.2 初始化前端项目
+    - 使用Vite创建React + TypeScript项目
+    - 配置Tailwind CSS
+    - 安装Zustand、React Router、React Query
+    - _Requirements: 6.1_
+  - [x] 1.3 初始化后端项目
+    - 创建Express + TypeScript项目
+    - 配置SQLite数据库(better-sqlite3)
+    - 设置基础路由和中间件
+    - _Requirements: 7.1_
+
+- [x] 2. 后端数据层实现
+  - [x] 2.1 实现SQLite数据库配置
+    - 创建数据库初始化逻辑和Schema
+    - 配置better-sqlite3和WAL模式
+    - 实现数据库连接和基础DAO工具
+    - _Requirements: 7.1, 7.2_
+  - [x] 2.2 编写属性测试: 数据导入导出往返一致性
+    - **Property 7: 数据导入导出往返一致性**
+    - **Validates: Requirements 7.4, 7.5**
+  - [x] 2.3 实现项目CRUD服务
+    - 创建项目的增删改查逻辑
+    - 实现级联删除关联数据
+    - _Requirements: 1.2, 1.4, 1.5_
+  - [x] 2.4 编写属性测试: 项目CRUD一致性
+    - **Property 1: 项目CRUD一致性**
+    - **Validates: Requirements 1.2, 1.4, 1.5**
+  - [x] 2.5 实现文档CRUD服务
+    - 创建文档的增删改查逻辑
+    - 实现项目关联和过滤
+    - _Requirements: 3.1, 3.2, 3.3, 3.4_
+  - [x] 2.6 编写属性测试: 文档CRUD一致性
+    - **Property 2: 文档CRUD一致性**
+    - **Validates: Requirements 3.1, 3.2, 3.4**
+  - [x] 2.7 编写属性测试: 文档项目过滤正确性
+    - **Property 3: 文档项目过滤正确性**
+    - **Validates: Requirements 3.3**
+  - [x] 2.8 实现提示词模板CRUD服务
+    - 创建模板的增删改查逻辑
+    - 初始化默认PRD模板
+    - _Requirements: 5.1, 5.3, 5.4, 5.5_
+  - [x] 2.9 编写属性测试: 提示词模板CRUD一致性
+    - **Property 4: 提示词模板CRUD一致性**
+    - **Validates: Requirements 5.1, 5.3, 5.4**
+
+- [x] 3. Checkpoint - 确保所有测试通过
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 4. 后端对话和AI服务实现
+  - [x] 4.1 实现对话和消息CRUD服务
+    - 创建对话的增删改查逻辑
+    - 实现消息的添加和查询
+    - _Requirements: 2.4, 2.5_
+  - [x] 4.2 编写属性测试: 对话上下文完整性
+    - **Property 5: 对话上下文完整性**
+    - **Validates: Requirements 2.4, 2.5**
+  - [x] 4.3 实现AI配置服务
+    - 创建配置的读取和更新逻辑
+    - 实现配置验证功能
+    - _Requirements: 4.4, 4.5_
+  - [x] 4.4 编写属性测试: API配置持久化一致性
+    - **Property 8: API配置持久化一致性**
+    - **Validates: Requirements 4.4**
+  - [x] 4.5 编写属性测试: 无效配置错误处理
+    - **Property 9: 无效配置错误处理**
+    - **Validates: Requirements 4.5**
+  - [x] 4.6 实现OpenAI服务
+    - 集成OpenAI SDK
+    - 实现流式响应处理
+    - 支持自定义端点配置
+    - _Requirements: 2.1, 2.2, 4.2_
+  - [x] 4.7 实现Gemini服务
+    - 集成Google Generative AI SDK
+    - 实现流式响应处理
+    - _Requirements: 2.1, 2.2, 4.3_
+  - [x] 4.8 实现统一AI服务接口
+    - 创建AI服务工厂
+    - 根据配置切换提供商
+    - _Requirements: 4.2, 4.3_
+
+- [x] 5. 后端API路由实现
+  - [x] 5.1 实现项目API路由
+    - POST/GET/PUT/DELETE /api/projects
+    - _Requirements: 1.2, 1.3, 1.4, 1.5_
+  - [x] 5.2 实现文档API路由
+    - POST/GET/PUT/DELETE /api/documents
+    - 实现Markdown导出端点
+    - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+  - [x] 5.3 编写属性测试: 文档导出格式正确性
+    - **Property 10: 文档导出格式正确性**
+    - **Validates: Requirements 3.5**
+  - [x] 5.4 实现对话API路由
+    - POST/GET/DELETE /api/chats
+    - POST /api/chats/:id/messages (SSE流式响应)
+    - _Requirements: 2.1, 2.2, 2.4, 2.5_
+  - [x] 5.5 实现提示词模板API路由
+    - POST/GET/PUT/DELETE /api/prompts
+    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+  - [x] 5.6 实现配置API路由
+    - GET/PUT /api/config
+    - POST /api/config/validate
+    - _Requirements: 4.1, 4.4, 4.5_
+  - [x] 5.7 实现数据导入导出API路由
+    - GET /api/export
+    - POST /api/import
+    - _Requirements: 7.4, 7.5_
+
+- [x] 6. Checkpoint - 确保所有测试通过
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 7. 前端基础组件实现
+  - [x] 7.1 创建共享类型定义
+    - 定义Project, Document, Chat, Message等类型
+    - 定义API响应类型
+    - _Requirements: 全局_
+  - [x] 7.2 实现API客户端服务
+    - 创建axios实例和拦截器
+    - 实现各实体的API调用函数
+    - 实现SSE流式响应处理
+    - _Requirements: 2.1, 2.2_
+  - [x] 7.3 实现Zustand状态管理
+    - 创建项目、文档、对话、配置的store
+    - 实现状态持久化
+    - _Requirements: 7.2_
+  - [x] 7.4 实现布局组件
+    - 创建主布局组件
+    - 实现响应式侧边栏
+    - _Requirements: 6.1_
+
+- [x] 8. 前端页面和功能实现
+  - [x] 8.1 实现侧边栏导航组件
+    - 项目列表展示
+    - 文档列表展示
+    - 对话列表展示
+    - 模板入口
+    - _Requirements: 6.1, 1.3_
+  - [x] 8.2 实现项目管理功能
+    - 项目创建表单
+    - 项目编辑和删除
+    - _Requirements: 1.1, 1.2, 1.4, 1.5_
+  - [x] 8.3 实现文档管理功能
+    - 文档创建和编辑
+    - 文档列表和删除
+    - Markdown导出下载
+    - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
+  - [x] 8.4 实现对话页面
+    - 消息列表展示
+    - 消息输入框
+    - 流式响应显示
+    - _Requirements: 6.2, 2.1, 2.2_
+  - [x] 8.5 实现写作模式功能
+    - 写作模式切换
+    - AI响应同步写入文档
+    - 模式状态指示器
+    - _Requirements: 2.3, 6.3_
+  - [x] 8.6 编写属性测试: 写作模式文档同步
+    - **Property 6: 写作模式文档同步**
+    - **Validates: Requirements 2.3**
+  - [x] 8.7 实现提示词模板选择
+    - 模板列表展示
+    - 模板选择和应用
+    - _Requirements: 5.2_
+  - [x] 8.8 实现设置页面
+    - AI模型配置表单
+    - OpenAI/Gemini切换
+    - 配置验证和保存
+    - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
+  - [x] 8.9 实现提示词模板管理页面
+    - 模板CRUD界面
+    - _Requirements: 5.1, 5.3, 5.4_
+  - [x] 8.10 实现数据导入导出功能
+    - 导出JSON下载
+    - 导入JSON上传
+    - _Requirements: 7.4, 7.5_
+
+- [x] 9. UI优化和错误处理
+  - [x] 9.1 实现加载状态组件
+    - 全局加载指示器
+    - 按钮加载状态
+    - _Requirements: 6.4_
+  - [x] 9.2 实现错误处理和提示
+    - 全局错误边界
+    - Toast通知组件
+    - 错误重试机制
+    - _Requirements: 6.5, 7.3_
+
+- [x] 10. Docker部署配置
+  - [x] 10.1 创建Docker配置文件
+    - 编写Dockerfile.frontend
+    - 编写Dockerfile.backend
+    - 编写nginx.conf
+    - _Requirements: 全局_
+  - [x] 10.2 创建docker-compose配置
+    - 编写docker-compose.yml
+    - 配置数据卷持久化
+    - _Requirements: 全局_
+
+- [x] 11. Final Checkpoint - 确保所有测试通过
+  - Ensure all tests pass, ask the user if questions arise.
